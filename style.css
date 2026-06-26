@@ -1,0 +1,280 @@
+:root {
+  /* The Room (Backgrounds) */
+  --bg-deep: #1a1c23; /* The very dark shadows / main page background */
+  --bg-panel: #2d313e; /* Lighter grey for cards, headers, or sections */
+
+  /* The Screens (Text & Accents) */
+  --text-main: #e0e6ed; /* Soft, cool white for reading (never use pure #FFF) */
+  --text-muted: #8f95a6; /* Grey for dates, subtitles, or secondary info */
+  --text-dark: var(--bg-deep); /* Reuses your deep background color for text */
+
+  /* The Highlights (Buttons & Links) */
+  --neon-pink: #ff4ea5; /* From the city monitor/window - Great for primary buttons */
+  --neon-green: #00ff66; /* From the code editor - Great for hover states or tags */
+  --warm-wood: #a0522d; /* From the bookshelf - Good for borders or subtle dividers */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  margin: 0;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: "Fira Code", monospace;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "VT323", monospace;
+  color: var(--neon-pink);
+  letter-spacing: 2px;
+}
+
+.container {
+  display: grid;
+  grid-template-rows: auto auto auto;
+}
+
+.top {
+  /* background-image: url("room1.png"); */
+  /* background-size: cover; */
+  /* width: 100%; */
+  /* width: 100vw; */
+  /* position: relative; */
+  display: grid;
+
+  .top-background-img-container,
+  .hero {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .top-background-img-container {
+    filter: drop-shadow(0px 10px 8px rgba(0, 0, 0, 0.5));
+    /* aspect-ratio: 16 / 9; */
+
+    img {
+      /* width: 100vw; */
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 0% 98%);
+      display: block;
+      /* object-fit: cover; */
+    }
+  }
+
+  .hero {
+    /* position: absolute; */
+    /* top: 10%; */
+    /* left: 15%; */
+    z-index: 2;
+    padding: 5rem 10rem;
+    display: grid;
+    grid-template-columns: auto auto;
+    height: fit-content;
+
+    img {
+      filter: drop-shadow(5px 10px 8px rgba(0, 0, 0, 0.5));
+    }
+
+    .about {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      filter: drop-shadow(5px 10px 8px rgba(0, 0, 0, 0.5));
+      /* padding: 3rem 1rem; */
+      div {
+        background-color: var(--bg-panel);
+        padding: 0rem 1rem;
+      }
+
+      .about-header {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+      }
+
+      .about-footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        padding-top: 1rem;
+        padding-bottom: 0.5rem;
+        .pixel-icon {
+          width: 32px;
+          height: 32px;
+          image-rendering: pixelated;
+        }
+
+        .social-link {
+          display: flex;
+          align-self: center;
+        }
+        .social-link:hover .pixel-icon {
+          filter: drop-shadow(0 0 5px var(--neon-green));
+        }
+      }
+    }
+  }
+}
+
+.middle {
+  padding: 2rem 10rem;
+
+  .middle-header {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .middle-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 3rem;
+
+    .card {
+      background-color: var(--bg-panel);
+      width: 500px;
+      height: 450px;
+      filter: drop-shadow(5px 10px 8px rgba(0, 0, 0, 0.5));
+
+      .project-img {
+        img {
+          width: 500px;
+          height: auto;
+        }
+      }
+
+      .card-header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.5rem;
+
+        .project-links {
+          display: flex;
+          flex-direction: row;
+          gap: 0.5rem;
+
+          .project-link {
+            display: flex;
+            align-self: center;
+          }
+
+          img {
+            filter: drop-shadow(5px 10px 8px rgba(0, 0, 0, 0.5));
+          }
+
+          .pixel-icon {
+            width: 32px;
+            height: 32px;
+            image-rendering: pixelated;
+          }
+
+          .project-link:hover .pixel-icon {
+            filter: drop-shadow(0 0 5px var(--neon-green));
+          }
+        }
+      }
+
+      .project-desc {
+        padding: 0.5rem;
+      }
+    }
+  }
+}
+
+.bottom {
+  /* background-image: url("room1.png"); */
+  /* background-size: cover; */
+  /* width: 100%; */
+  /* width: 100vw; */
+  /* position: relative; */
+  display: grid;
+  margin-top: 5rem;
+
+  .bottom-background-img-container,
+  .contact {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .bottom-background-img-container {
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .contact {
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 5rem 10rem;
+    gap: 5rem;
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.8rem;
+      p {
+        color: var(--text-dark);
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: flex;
+        flex-direction: row;
+        gap: 0.8rem;
+
+        img,
+        span {
+          display: flex;
+          align-self: center;
+        }
+      }
+
+      .contact-links {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        /* padding-top: 1rem; */
+        /* padding-bottom: 0.5rem; */
+        .pixel-icon {
+          width: 48px;
+          height: 48px;
+          image-rendering: pixelated;
+        }
+        .social-link {
+          display: flex;
+          align-self: center;
+        }
+        .social-link:hover .pixel-icon {
+          filter: drop-shadow(0 0 5px var(--neon-green));
+        }
+
+        img {
+          filter: drop-shadow(5px 10px 8px rgba(0, 0, 0, 0.5));
+        }
+      }
+    }
+
+    .contact-me-img-container {
+      img {
+        width: 800px;
+        height: auto;
+        filter: drop-shadow(5px 10px 8px rgba(0, 0, 0, 0.5));
+      }
+    }
+  }
+}
