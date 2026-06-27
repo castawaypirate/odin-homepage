@@ -1,4 +1,4 @@
-# odin-homepage
+# Odin Homepage
 
 Personal portfolio homepage built as a responsive design practice exercise (desktop-first approach).
 
